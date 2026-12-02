@@ -260,6 +260,6 @@ Each endpoint has its own reference page with parameters, example requests and r
 
 ## Related topics
 
+- [1Password Events API reference](https://www.1password.dev/events-api/v3/reference.md)
 - [1Password Users API reference](https://www.1password.dev/users-api/reference.md)
-- [1Password Events API reference](https://www.1password.dev/events-api/reference.md)
 - [Reference for the 1Password Accounts API for Partners](https://www.1password.dev/accounts-api/reference.md)

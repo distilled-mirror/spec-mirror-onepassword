@@ -27,7 +27,7 @@
     "/api/auth/introspect": {
       "get": {
         "x-mint": {
-          "href": "/events-api/reference/introspect-v1"
+          "href": "/events-api/v2/reference/introspect-v1"
         },
         "summary": "Performs introspection of the provided Bearer JWT token",
         "deprecated": true,
@@ -59,7 +59,7 @@
     "/api/v2/auth/introspect": {
       "get": {
         "x-mint": {
-          "href": "/events-api/reference/introspect",
+          "href": "/events-api/v2/reference/introspect",
           "metadata": {
             "sidebarTitle": "Introspect (v2)",
             "description": "Performs introspection of the provided Bearer JWT token"
@@ -94,7 +94,7 @@
     "/api/v1/signinattempts": {
       "post": {
         "x-mint": {
-          "href": "/events-api/reference/sign-in-attempt-v1"
+          "href": "/events-api/v2/reference/sign-in-attempt-v1"
         },
         "summary": "Retrieves events for both successful and failed attempts to sign into a 1Password account",
         "description": "This endpoint requires your JSON Web Token to have the *signinattempts* feature.",
@@ -129,7 +129,7 @@
     "/api/v2/signinattempts": {
       "post": {
         "x-mint": {
-          "href": "/events-api/reference/sign-in-attempt",
+          "href": "/events-api/v2/reference/sign-in-attempt",
           "metadata": {
             "sidebarTitle": "Sign-in attempts (v2)",
             "description": "Retrieves events for both successful and failed attempts to sign into a 1Password account"
@@ -168,7 +168,7 @@
     "/api/v1/itemusages": {
       "post": {
         "x-mint": {
-          "href": "/events-api/reference/items-usage-v1"
+          "href": "/events-api/v2/reference/items-usage-v1"
         },
         "summary": "Retrieves events for each usage of an item stored in a shared vault within a 1Password account",
         "description": "This endpoint requires your JSON Web Token to have the *itemusages* feature.",
@@ -203,7 +203,7 @@
     "/api/v2/itemusages": {
       "post": {
         "x-mint": {
-          "href": "/events-api/reference/items-usage",
+          "href": "/events-api/v2/reference/items-usage",
           "metadata": {
             "sidebarTitle": "Item usages (v2)",
             "description": "Retrieves events for each usage of an item stored in a shared vault within a 1Password account"
@@ -242,7 +242,7 @@
     "/api/v1/auditevents": {
       "post": {
         "x-mint": {
-          "href": "/events-api/reference/audit-events-v1"
+          "href": "/events-api/v2/reference/audit-events-v1"
         },
         "summary": "Retrieves audit events for actions performed by team members within a 1Password account",
         "description": "This endpoint requires your JSON Web Token to have the *auditevents* feature.",
@@ -277,7 +277,7 @@
     "/api/v2/auditevents": {
       "post": {
         "x-mint": {
-          "href": "/events-api/reference/audit-events",
+          "href": "/events-api/v2/reference/audit-events",
           "metadata": {
             "sidebarTitle": "Audit events (v2)",
             "description": "Retrieves audit events for actions performed by team members within a 1Password account"

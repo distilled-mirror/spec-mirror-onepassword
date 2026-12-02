@@ -40,5 +40,5 @@ The Users API and OAuth API follow the [OpenAPI 3.1.0 specification.](https://sp
 ## Related topics
 
 - [List users](https://www.1password.dev/users-api/list-users.md)
-- [1Password Events API reference](https://www.1password.dev/events-api/reference.md)
+- [1Password Events API reference](https://www.1password.dev/events-api/v3/reference.md)
 - [1Password Partnership API reference](https://www.1password.dev/partnership-api/reference.md)

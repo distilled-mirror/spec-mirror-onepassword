@@ -2,21 +2,25 @@
 > Fetch the complete documentation index at: https://www.1password.dev/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# 1Password Events API reference
+# Legacy Events API reference
+
+> [!WARNING]
+>
+> The legacy Events API v1 and v2 endpoints will stop working on June 30, 2027. [Migrate your existing integration to v3](https://www.1password.dev/events-api/v3/migrate-from-v2.md) before that date. For new integrations, [get started with Events API v3](https://www.1password.dev/events-api/v3/get-started.md).
 
 > [!TIP]
 >
-> **Want to send a live request?** Each endpoint has its own page with a **Try it** panel: [Introspect](https://www.1password.dev/events-api/reference/introspect.md), [Audit events](https://www.1password.dev/events-api/reference/audit-events.md), [Item usages](https://www.1password.dev/events-api/reference/items-usage.md), and [Sign-in attempts](https://www.1password.dev/events-api/reference/sign-in-attempt.md).
+> **Want to send a live request?** Each endpoint has its own page with a **Try it** panel: [Introspect](https://www.1password.dev/events-api/v2/reference/introspect.md), [Audit events](https://www.1password.dev/events-api/v2/reference/audit-events.md), [Item usages](https://www.1password.dev/events-api/v2/reference/items-usage.md), and [Sign-in attempts](https://www.1password.dev/events-api/v2/reference/sign-in-attempt.md).
 
-This API reference documents the latest version of the [1Password Events API specifications (1.4.1)](https://i.1password.com/media/1password-events-reporting/1password-events-api_1.4.1.yaml). Learn more about [API versions](https://www.1password.dev/events-api/conventions.md#endpoints).
+This page describes the v2 endpoints in the [legacy Events API specification (1.4.1)](https://i.1password.com/media/1password-events-reporting/1password-events-api_1.4.1.yaml). See the [legacy endpoint versions](https://www.1password.dev/events-api/v2/conventions.md#endpoint-versions) for differences between v1 and v2.
 
 > [!NOTE]
 >
 > **About pagination**
 >
-> All POST endpoints in this API use cursor-based pagination. Your request body must include either a [`ResetCursor`](https://www.1password.dev/events-api/conventions#pagination) object (for your first request) or the `cursor` value from a previous response (for all subsequent requests).
+> All POST endpoints in this API use cursor-based pagination. Your request body must include either a [`ResetCursor`](https://www.1password.dev/events-api/v2/conventions#pagination) object (for your first request) or the `cursor` value from a previous response (for all subsequent requests).
 >
-> The cursor is a persistent checkpoint that marks your exact position in the event stream and remains valid across API sessions. You should store the cursor you receive in each response so you can always resume from where you left off without missing any events. Learn more about [how cursors work](https://www.1password.dev/events-api/conventions.md#pagination).
+> The cursor is a persistent checkpoint that marks your exact position in the event stream and remains valid across API sessions. You should store the cursor you receive in each response so you can always resume from where you left off without missing any events. Learn more about [how cursors work](https://www.1password.dev/events-api/v2/conventions.md#pagination).
 
 ## GET /api/v2/auth/introspect
 
@@ -32,7 +36,7 @@ No parameters.
 
 ### Requests
 
-Use the full URL of the `introspect` endpoint with your [bearer token](https://www.1password.dev/events-api/authorization.md) and the required [request headers](https://www.1password.dev/events-api/conventions.md#request-headers). A GET request doesn't include a body, so the content type header isn't needed.
+Use the full URL of the `introspect` endpoint with your [bearer token](https://www.1password.dev/events-api/v2/authorization.md) and the required [request headers](https://www.1password.dev/events-api/v2/conventions.md#request-headers). A GET request doesn't include a body, so the content type header isn't needed.
 
 For example:
 
@@ -87,9 +91,9 @@ A successful `200` response returns an `Introspection` object with information a
 base_url/api/v2/auditevents
 ```
 
-A POST call to this endpoint returns information about actions performed by team members within a 1Password account. Events include when an action was performed and by whom, along with details about the type and object of the action and any other information about the activity. MSP accounts include additional information about the actor's account and type. Learn more about [audit events](https://www.1password.dev/events-api/audit-events.md).
+A POST call to this endpoint returns information about actions performed by team members within a 1Password account. Events include when an action was performed and by whom, along with details about the type and object of the action and any other information about the activity. MSP accounts include additional information about the actor's account and type. Learn more about [audit events](https://www.1password.dev/events-api/v2/audit-events.md).
 
-This endpoint requires a [bearer token](https://www.1password.dev/events-api/authorization.md) with the `auditevents` feature. You can make an [introspection call](#get-%2Fapi%2Fv2%2Fauth%2Fintrospect) to the API to verify if your token is authorized to access audit events.
+This endpoint requires a [bearer token](https://www.1password.dev/events-api/v2/authorization.md) with the `auditevents` feature. You can make an [introspection call](#get-%2Fapi%2Fv2%2Fauth%2Fintrospect) to the API to verify if your token is authorized to access audit events.
 
 ### Parameters
 
@@ -97,7 +101,7 @@ No parameters.
 
 ### Requests
 
-Use the full URL of the `auditevents` endpoint with your [bearer token](https://www.1password.dev/events-api/authorization.md) and the required [request headers](https://www.1password.dev/events-api/conventions.md#request-headers). You must include a [ResetCursor](https://www.1password.dev/events-api/conventions.md#pagination) object or the [cursor](https://www.1password.dev/events-api/conventions.md#pagination) from a previous response in the request body.
+Use the full URL of the `auditevents` endpoint with your [bearer token](https://www.1password.dev/events-api/v2/authorization.md) and the required [request headers](https://www.1password.dev/events-api/v2/conventions.md#request-headers). You must include a [ResetCursor](https://www.1password.dev/events-api/v2/conventions.md#pagination) object or the [cursor](https://www.1password.dev/events-api/v2/conventions.md#pagination) from a previous response in the request body.
 
 > [tab] Example audit events request with a reset cursor
 >
@@ -128,7 +132,7 @@ Use the full URL of the `auditevents` endpoint with your [bearer token](https://
 
 A successful `200` response returns an `AuditEventItemsV2` object wrapping cursor properties and an array of `AuditEventV2` objects.
 
-The included cursor is a persistent checkpoint that marks your current position in the event stream. Save this value and include it in the request body of your next call to this endpoint. Learn more about [how cursors work](https://www.1password.dev/events-api/conventions.md#pagination).
+The included cursor is a persistent checkpoint that marks your current position in the event stream. Save this value and include it in the request body of your next call to this endpoint. Learn more about [how cursors work](https://www.1password.dev/events-api/v2/conventions.md#pagination).
 
 <dl>
   <dt>200</dt>
@@ -269,9 +273,9 @@ The included cursor is a persistent checkpoint that marks your current position 
 base_url/api/v2/itemusages
 ```
 
-A POST call to this endpoint returns information about items in shared vaults that have been modified, accessed, or used. Events include the name and IP address of the user who accessed the item, when the item was accessed, and the vault where the item is stored. Learn more about [item usage actions](https://www.1password.dev/events-api/item-usage-actions.md).
+A POST call to this endpoint returns information about items in shared vaults that have been modified, accessed, or used. Events include the name and IP address of the user who accessed the item, when the item was accessed, and the vault where the item is stored. Learn more about [item usage actions](https://www.1password.dev/events-api/v2/item-usage-actions.md).
 
-This endpoint requires a [bearer token](https://www.1password.dev/events-api/authorization.md) with the `itemusages` feature. You can make an [introspection call](#get-%2Fapi%2Fv2%2Fauth%2Fintrospect) to the API to verify if your token is authorized to access sign-in events.
+This endpoint requires a [bearer token](https://www.1password.dev/events-api/v2/authorization.md) with the `itemusages` feature. You can make an [introspection call](#get-%2Fapi%2Fv2%2Fauth%2Fintrospect) to the API to verify if your token is authorized to access sign-in events.
 
 ### Parameters
 
@@ -279,7 +283,7 @@ No parameters.
 
 ### Requests
 
-Use the full URL of the `itemusages` endpoint with your [bearer token](https://www.1password.dev/events-api/authorization.md) and the required [request headers](https://www.1password.dev/events-api/conventions.md#request-headers). You must include a [ResetCursor](https://www.1password.dev/events-api/conventions.md#pagination) object or the [cursor](https://www.1password.dev/events-api/conventions.md#pagination) from a previous response in the request body.
+Use the full URL of the `itemusages` endpoint with your [bearer token](https://www.1password.dev/events-api/v2/authorization.md) and the required [request headers](https://www.1password.dev/events-api/v2/conventions.md#request-headers). You must include a [ResetCursor](https://www.1password.dev/events-api/v2/conventions.md#pagination) object or the [cursor](https://www.1password.dev/events-api/v2/conventions.md#pagination) from a previous response in the request body.
 
 > [tab] Example item usage request with a reset cursor
 >
@@ -321,7 +325,7 @@ Use the full URL of the `itemusages` endpoint with your [bearer token](https://w
 
 A successful `200` response returns an `ItemUsageItemsV2` object wrapping cursor properties and an array of `ItemUsageV2` objects.
 
-The included cursor is a persistent checkpoint that marks your current position in the event stream. Save this value and include it in the request body of your next call to this endpoint. Learn more about [how cursors work](https://www.1password.dev/events-api/conventions.md#pagination).
+The included cursor is a persistent checkpoint that marks your current position in the event stream. Save this value and include it in the request body of your next call to this endpoint. Learn more about [how cursors work](https://www.1password.dev/events-api/v2/conventions.md#pagination).
 
 > [tab] Example item usage response
 >
@@ -428,7 +432,7 @@ base_url/api/v2/signinattempts
 
 A POST call to this endpoint returns information about sign-in attempts. Events include the name and IP address of the user who attempted to sign in to the account, when the attempt was made, and – for failed attempts – the cause of the failure. For MSP accounts, events also include additional information about the user's account and type.
 
-This endpoint requires a [bearer token](https://www.1password.dev/events-api/authorization.md) with the `signinattempts` feature. You can make an [introspection call](#get-%2Fapi%2Fv2%2Fauth%2Fintrospect) to the API to verify if your token is authorized to access sign-in events.
+This endpoint requires a [bearer token](https://www.1password.dev/events-api/v2/authorization.md) with the `signinattempts` feature. You can make an [introspection call](#get-%2Fapi%2Fv2%2Fauth%2Fintrospect) to the API to verify if your token is authorized to access sign-in events.
 
 ### Parameters
 
@@ -436,7 +440,7 @@ No parameters.
 
 ### Requests
 
-Use the full URL of the `signinattempts` endpoint with your [bearer token](https://www.1password.dev/events-api/authorization.md) and the required [request headers](https://www.1password.dev/events-api/conventions.md#request-headers). You must include a [ResetCursor](https://www.1password.dev/events-api/conventions.md#pagination) object or the [cursor](https://www.1password.dev/events-api/conventions.md#pagination) from a previous response in the request body.
+Use the full URL of the `signinattempts` endpoint with your [bearer token](https://www.1password.dev/events-api/v2/authorization.md) and the required [request headers](https://www.1password.dev/events-api/v2/conventions.md#request-headers). You must include a [ResetCursor](https://www.1password.dev/events-api/v2/conventions.md#pagination) object or the [cursor](https://www.1password.dev/events-api/v2/conventions.md#pagination) from a previous response in the request body.
 
 > [tab] Example request with a reset cursor
 >
@@ -478,7 +482,7 @@ Use the full URL of the `signinattempts` endpoint with your [bearer token](https
 
 A successful `200` response returns a `SignInAttemptItemsV2` object wrapping cursor properties and an array of `SignInAttemptV2` objects.
 
-The included cursor is a persistent checkpoint that marks your current position in the event stream. Save this value and include it in the request body of your next call to this endpoint. Learn more about [how cursors work](https://www.1password.dev/events-api/conventions.md#pagination).
+The included cursor is a persistent checkpoint that marks your current position in the event stream. Save this value and include it in the request body of your next call to this endpoint. Learn more about [how cursors work](https://www.1password.dev/events-api/v2/conventions.md#pagination).
 
 > [tab] Example sign-in attempt response
 >
@@ -608,6 +612,6 @@ The included cursor is a persistent checkpoint that marks your current position 
 
 ## Related topics
 
-- [Introspect bearer token (v2)](https://www.1password.dev/events-api/reference/introspect.md)
-- [Events API conventions](https://www.1password.dev/events-api/conventions.md)
-- [Item usage actions](https://www.1password.dev/events-api/item-usage-actions.md)
+- [Introspect bearer token (v2)](https://www.1password.dev/events-api/v2/reference/introspect.md)
+- [Events API conventions](https://www.1password.dev/events-api/v2/conventions.md)
+- [Item usage actions](https://www.1password.dev/events-api/v2/item-usage-actions.md)
